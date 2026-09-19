@@ -1,2 +1,2 @@
 Table of contents:
-- [User Stories](/user-stories)
+- [User Stories](user-stories)
