@@ -146,6 +146,8 @@ Its `ReceiptID` provides identity across the aggregate's lifetime.
 
 A receipt contains zero or more line items and its author in `participant_ids` when created by `CreateReceipt`.
 
+Only `RealUser` can be receipt's author
+
 `Receipt.append_item` merges new LineItem into existing one if they have same `name` and `price`; their amounts and assignments are combined.
 
 Removing a participant removes that user's consumer and payer assignments from every line item in the aggregate.
@@ -173,8 +175,6 @@ A positive decimal monetary value representing a price or payment amount. It is 
 The domain-level participant concept. Both variants has the same domain identity and nickname shape. 
 ### `RealUser`
 A user entity representing an actual application user.
-
-Only `RealUser` can be receipt's author
 ### `DummyUser`
 A virtual stand-in for a real person who cannot join the receipt yet. It allows the receipt to record that person's participation, consumption, or payment responsibility in advance. It has a stable `UserID` and a `UserNickname`. 
 
