@@ -160,11 +160,11 @@ Each line item has independent consumer and payer assignments. The same user can
 **Internal object**.
 A mutable collection of `UserID` to `Amount` mappings for either `CONSUMER` or `PAYER` responsibility type. it enforces non-negative values and prevents the assigned total from exceeding the line-item limit. It has no identity outside its `LineItem` and should be treated as a part of `LineItem`
 
-## Amount
+## `Amount`
 **Value object**
 A positive decimal quantity representing how much of a line item is involved. It is used for physical or countable quantities, such as the number of portions or the quantity consumed. It has no identity and validates that finite values are greater than zero.
 
-## Money
+## `Money`
 **Value object**
 A positive decimal monetary value representing a price or payment amount. It is deliberately distinct from `Amount`, even though both are implemented as decimal wrappers, so the model does not confuse a quantity of an item with its currency value.
 
