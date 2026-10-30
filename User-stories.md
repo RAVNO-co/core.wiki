@@ -76,33 +76,40 @@ Feature: Receipt joining
   As an invitee
   I want to join receipt
   So that i can view and contribute to the shared purchase
-Scenario: New user opens an invitation
-    Given invitee opened link valid invitation link
-	And invitee does not have an application acccount
+
+  Scenario: New user opens an invitation
+    Given invitee opened valid invitation link
+      And invitee does not have an application account
     When invitee completes sign-up
     Then display receipt chat
     And prompt invitee join option
 
   Scenario: Existing user opens an invitation
-    Given invitee opened link valid invitation link
-	And invitee has an application account
-    When aplication authenticates user
-    Then display receipt chat
-    And prompt invitee join option
+    Given invitee opened valid invitation link
+      And invitee has an application account
+        When application authenticates user
+        Then display receipt chat
+        And prompt invitee join option
 
   Scenario: Join as a new participant
-	Given invitee opened link valid invitation link
+	Given invitee opened valid invitation link
 	And invitee is authenticated
 	When invitee chooses to join as new user
 	Then add invitee to the participants list
   
   Scenario: Replace a dummy user 
-	Given invitee opened link valid invitation link
+	Given invitee opened valid invitation link
 	And invitee is authenticated
 	When invitee chooses to replace the dummy participant
 	Then add invitee to the participants list
 	And give invitee dummy participants shares
 	And delete dummy participant
+
+  Scenario: Participant opens invite link
+    Given invitee opened valid invitation link
+    And invitee is already participant
+    Then display receipt chat
+
 ```
 ## Receipts list
 ```gherkin
